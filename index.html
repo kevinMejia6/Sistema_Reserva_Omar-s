@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Omar's Rent | Alquiler de Maquinaria Premium</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "SF Pro Text",
+                "-apple-system",
+                "BlinkMacSystemFont",
+                "system-ui",
+                "Segoe UI",
+                "Roboto",
+                "sans-serif",
+              ],
+            },
+            colors: {
+              omar: {
+                50: "#f5f5f7", // fondo tipo Apple.com
+                100: "#e5e5ea",
+                200: "#d1d1d6",
+                300: "#c7c7cc",
+                400: "#aeaeb2",
+                500: "#2563eb", // azul primario sutil
+                600: "#1d4ed8",
+                700: "#1e40af",
+                800: "#111827",
+                900: "#020617",
+              },
+            },
+            borderRadius: {
+              xl2: "1.25rem",
+              xl3: "1.75rem",
+            },
+            boxShadow: {
+              soft: "0 10px 30px rgba(15,23,42,0.06)",
+              softLg: "0 18px 45px rgba(15,23,42,0.10)",
+            },
+            keyframes: {
+              "fade-in": {
+                "0%": { opacity: "0", transform: "translateY(6px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              "scale-in": {
+                "0%": { opacity: "0", transform: "scale(0.97)" },
+                "100%": { opacity: "1", transform: "scale(1)" },
+              },
+              "slide-down": {
+                "0%": { opacity: "0", transform: "translateY(-6px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+              "pulse-soft": {
+                "0%, 100%": { opacity: "1" },
+                "50%": { opacity: "0.6" },
+              },
+            },
+            animation: {
+              "fade-in": "fade-in 0.35s ease-out",
+              "scale-in": "scale-in 0.25s ease-out",
+              "slide-down": "slide-down 0.25s ease-out",
+              "pulse-soft": "pulse-soft 2.2s ease-in-out infinite",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #d1d1d6 transparent;
+      }
+      ::-webkit-scrollbar {
+        height: 8px;
+        width: 8px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d1d1d6;
+        border-radius: 999px;
+      }
+
+      body {
+        font-feature-settings: "cv11", "ss01";
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px);
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #111827, #4b5563);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .card {
+        border-radius: 1.25rem;
+        border: 1px solid rgba(209, 213, 219, 0.7);
+        background: #ffffff;
+        box-shadow: 0 18px 45px rgba(15, 23, 42, 0.04);
+      }
+
+      .card-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 22px 55px rgba(15, 23, 42, 0.12);
+        border-color: rgba(148, 163, 184, 0.8);
+      }
+
+      .loader {
+        width: 42px;
+        height: 42px;
+        border: 3px solid rgba(148, 163, 184, 0.4);
+        border-top: 3px solid #111827;
+        border-radius: 999px;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .btn-primary {
+        border-radius: 999px;
+        background: #111827;
+        color: #f9fafb;
+        font-weight: 600;
+        padding-inline: 1rem;
+        padding-block: 0.55rem;
+        font-size: 0.85rem;
+      }
+
+      .btn-primary:hover {
+        background: #020617;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      }
+
+      .btn-ghost {
+        border-radius: 999px;
+        border: 1px solid #e5e7eb;
+        background: #ffffff;
+        color: #374151;
+        padding-inline: 0.95rem;
+        padding-block: 0.5rem;
+        font-size: 0.84rem;
+        font-weight: 500;
+      }
+
+      .btn-ghost:hover {
+        background: #f3f4f6;
+        border-color: #d1d5db;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-omar-50 text-slate-900 font-sans antialiased">
+    <!-- NAVBAR estilo Apple -->
+    <header
+      class="sticky top-0 z-40 border-b border-slate-200/80 glass-effect animate-slide-down"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="h-9 w-9 rounded-2xl bg-slate-900 text-slate-50 grid place-content-center text-xs font-semibold tracking-tight shadow-soft"
+          >
+            OR
+          </div>
+          <div class="leading-tight">
+            <h1
+              class="text-[1.15rem] md:text-[1.25rem] font-semibold tracking-tight text-slate-900"
+            >
+              Omar's Rent
+            </h1>
+            <p
+              class="text-[0.68rem] uppercase tracking-[0.16em] text-slate-400 font-medium"
+            >
+              Alquiler de maquinaria
+            </p>
+          </div>
+        </div>
+        <nav class="flex items-center gap-1.5 md:gap-3 text-[0.8rem]">
+          <button id="btnIrCatalogo" class="btn-ghost">Catálogo</button>
+          <button id="btnIrMisReservas" class="btn-ghost">Mis reservas</button>
+          <div class="hidden md:block w-px h-5 bg-slate-200 mx-1.5"></div>
+          <button id="btnAbrirAdmin" class="btn-primary">Panel admin</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="max-w-7xl mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-10">
+      <!-- Loading Screen minimalista -->
+      <div
+        id="loadingScreen"
+        class="fixed inset-0 bg-omar-50 flex items-center justify-center z-50 animate-fade-in"
+      >
+        <div class="text-center space-y-4">
+          <div class="loader mx-auto"></div>
+          <div class="space-y-1">
+            <h2 class="text-sm font-semibold tracking-tight text-slate-900">
+              Omar's Rent
+            </h2>
+            <p class="text-xs text-slate-500">
+              Preparando tu panel de alquileres…
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO / BUSCADOR -->
+      <section class="card px-5 md:px-8 py-6 md:py-7 mb-8 animate-fade-in">
+        <div
+          class="grid md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-6 md:gap-10 items-center"
+        >
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <p
+                class="text-[0.7rem] tracking-[0.2em] uppercase text-slate-400 font-semibold"
+              >
+                Control minimalista de alquileres
+              </p>
+              <h2
+                class="text-[1.9rem] md:text-[2.25rem] font-semibold tracking-tight text-slate-900"
+              >
+                Gestiona tu
+                <span class="gradient-text">flota de maquinaria</span> con
+                precisión.
+              </h2>
+            </div>
+            <p
+              class="text-sm md:text-[0.9rem] text-slate-500 max-w-xl leading-relaxed"
+            >
+              Visualiza qué máquinas están disponibles, alquiladas o en pausa.
+              Tus clientes reservan rápido y tú mantienes el control desde un
+              panel limpio y ordenado.
+            </p>
+
+            <div class="flex flex-wrap gap-2.5 text-[0.78rem]">
+              <div
+                class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/80 px-3.5 py-1.5"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                <span class="text-slate-500">
+                  Disponibles:&nbsp;
+                  <span
+                    id="badgeDisponibles"
+                    class="font-semibold text-slate-900"
+                    >0</span
+                  >
+                </span>
+              </div>
+              <div
+                class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/80 px-3.5 py-1.5"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
+                <span class="text-slate-500">
+                  Alquiladas:&nbsp;
+                  <span
+                    id="badgeAlquiladas"
+                    class="font-semibold text-slate-900"
+                    >0</span
+                  >
+                </span>
+              </div>
+              <div
+                class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50/80 px-3.5 py-1.5"
+              >
+                <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                <span class="text-slate-500">
+                  Desactivadas:&nbsp;
+                  <span
+                    id="badgeDesactivadas"
+                    class="font-semibold text-slate-900"
+                    >0</span
+                  >
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex gap-2">
+              <input
+                id="q"
+                type="search"
+                placeholder="Buscar máquina por nombre o tipo…"
+                class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              />
+              <select
+                id="filtroTipo"
+                class="w-40 px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              >
+                <option value="">Todos los tipos</option>
+                <option>Retroexcavadora</option>
+                <option>Camión de carga</option>
+                <option>Montacargas</option>
+                <option>Excavadora</option>
+              </select>
+            </div>
+            <p class="text-[0.72rem] text-slate-400">
+              No necesitas cuenta para reservar. El panel administrativo
+              mantiene el historial de todo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOGO -->
+      <section
+        id="catalogo"
+        class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10"
+      >
+        <!-- Tarjetas desde JS -->
+      </section>
+
+      <!-- MIS RESERVAS (cliente) -->
+      <section id="misReservas" class="hidden mt-6 animate-fade-in space-y-4">
+        <div
+          class="flex flex-col md:flex-row items-start md:items-center justify-between gap-3"
+        >
+          <div class="space-y-1">
+            <h3
+              class="text-[1.3rem] font-semibold tracking-tight text-slate-900"
+            >
+              Mis reservas
+            </h3>
+            <p class="text-xs text-slate-500">
+              Consulta las reservas creadas desde este dispositivo.
+            </p>
+          </div>
+          <button
+            id="btnLimpiarMisReservas"
+            class="text-[0.8rem] text-slate-400 hover:text-slate-700 underline underline-offset-4 decoration-slate-300"
+          >
+            Limpiar vista local
+          </button>
+        </div>
+        <div id="listaMisReservas" class="grid gap-4"></div>
+      </section>
+
+      <!-- ADMIN PANEL -->
+      <section id="admin" class="hidden mt-8">
+        <!-- Login -->
+        <div id="adminLogin" class="max-w-md mx-auto animate-fade-in">
+          <div class="card px-6 py-7 space-y-6">
+            <div class="text-center space-y-3">
+              <div
+                class="w-12 h-12 rounded-2xl bg-slate-900 text-slate-50 grid place-content-center text-lg mx-auto shadow-soft"
+              >
+                ⌾
+              </div>
+              <div>
+                <h3
+                  class="text-[1.2rem] font-semibold tracking-tight text-slate-900"
+                >
+                  Panel administrativo
+                </h3>
+                <p class="text-xs text-slate-500 mt-1">
+                  Acceso para gestionar máquinas y alquileres.
+                </p>
+              </div>
+            </div>
+            <div class="grid gap-4 text-sm">
+              <div>
+                <label
+                  class="text-[0.72rem] font-medium text-slate-500 mb-1.5 block"
+                >
+                  Correo
+                </label>
+                <input
+                  id="adminEmail"
+                  type="email"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="admin@demo.com"
+                />
+              </div>
+              <div>
+                <label
+                  class="text-[0.72rem] font-medium text-slate-500 mb-1.5 block"
+                >
+                  Contraseña
+                </label>
+                <input
+                  id="adminPass"
+                  type="password"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="••••••••"
+                />
+              </div>
+              <button id="btnLogin" class="w-full btn-primary mt-1">
+                Entrar
+              </button>
+              <div
+                class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80"
+              >
+                <p class="text-[0.7rem] text-slate-500">
+                  <span class="font-medium text-slate-700">Demo:</span>
+                  admin@demo.com · admin123
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App Admin -->
+        <div id="adminApp" class="hidden space-y-6">
+          <!-- Toolbar -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 animate-fade-in"
+          >
+            <div class="space-y-0.5">
+              <h3
+                class="text-[1.3rem] font-semibold tracking-tight text-slate-900"
+              >
+                Panel administrativo
+              </h3>
+              <span
+                id="logueadoComo"
+                class="text-[0.7rem] text-slate-400"
+              ></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btnNuevaMaquina" class="btn-primary">
+                Nueva máquina
+              </button>
+              <button id="btnLogout" class="btn-ghost">Cerrar sesión</button>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-fade-in">
+            <div class="card px-4 py-4.5 card-hover">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-[0.74rem] font-medium text-slate-500">
+                  Total máquinas
+                </p>
+              </div>
+              <p id="statTotal" class="text-2xl font-semibold text-slate-900">
+                0
+              </p>
+            </div>
+            <div class="card px-4 py-4.5 card-hover">
+              <p class="text-[0.74rem] font-medium text-emerald-600 mb-2">
+                Disponibles
+              </p>
+              <p id="statDisp" class="text-2xl font-semibold text-slate-900">
+                0
+              </p>
+            </div>
+            <div class="card px-4 py-4.5 card-hover">
+              <p class="text-[0.74rem] font-medium text-amber-600 mb-2">
+                Alquiladas
+              </p>
+              <p id="statAlq" class="text-2xl font-semibold text-slate-900">
+                0
+              </p>
+            </div>
+            <div class="card px-4 py-4.5 card-hover">
+              <p class="text-[0.74rem] font-medium text-slate-600 mb-2">
+                Ingresos activos
+              </p>
+              <p id="statIngresos" class="text-xl font-semibold text-slate-900">
+                $0.00
+              </p>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div
+            class="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1 text-[0.8rem]"
+          >
+            <button
+              data-tab="tabMaquinas"
+              class="tabBtn rounded-full border border-slate-900 bg-slate-900 text-slate-50 px-3.5 py-1.5 font-medium"
+            >
+              Maquinarias
+            </button>
+            <button
+              data-tab="tabAlquileres"
+              class="tabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3.5 py-1.5 font-medium"
+            >
+              Alquileres
+            </button>
+            <button
+              data-tab="tabCalendario"
+              class="tabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3.5 py-1.5 font-medium"
+            >
+              Calendario
+            </button>
+          </div>
+
+          <!-- Contenido Tabs -->
+          <div id="tabMaquinas" class="card p-5 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <div class="flex items-center gap-2">
+                <input
+                  id="adminBuscar"
+                  class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="Buscar máquina…"
+                />
+                <select
+                  id="adminFiltroEstado"
+                  class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                >
+                  <option value="">Todos</option>
+                  <option value="available">Disponibles</option>
+                  <option value="rented">Alquiladas</option>
+                  <option value="disabled">Desactivadas</option>
+                </select>
+              </div>
+              <div class="text-[0.72rem] text-slate-400">
+                Click en una tarjeta para editar.
+              </div>
+            </div>
+            <div
+              id="gridAdminMaquinas"
+              class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5"
+            ></div>
+          </div>
+
+          <div id="tabAlquileres" class="hidden card p-5 animate-fade-in">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <select
+                id="filtroAlquilerEstado"
+                class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-sm outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              >
+                <option value="">Todos</option>
+                <option value="active">Activos</option>
+                <option value="completed">Completados</option>
+                <option value="cancelled">Cancelados</option>
+              </select>
+              <button id="btnExportJSON" class="btn-ghost">
+                Exportar JSON
+              </button>
+            </div>
+            <div
+              id="tablaAlquileres"
+              class="overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/40"
+            >
+              <table class="min-w-full text-[0.78rem] text-slate-700">
+                <thead>
+                  <tr class="text-left bg-white/80 border-b border-slate-200">
+                    <th class="p-3 font-medium">#</th>
+                    <th class="p-3 font-medium">Máquina</th>
+                    <th class="p-3 font-medium">Cliente</th>
+                    <th class="p-3 font-medium">DUI</th>
+                    <th class="p-3 font-medium">Rango</th>
+                    <th class="p-3 font-medium">Días</th>
+                    <th class="p-3 font-medium">Total</th>
+                    <th class="p-3 font-medium">Estado</th>
+                    <th class="p-3 font-medium">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="tbodyAlquileres"
+                  class="divide-y divide-slate-100"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="tabCalendario" class="hidden card p-5 animate-fade-in">
+            <div id="calendario" class="grid md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MODAL RESERVA -->
+    <dialog
+      id="modalReserva"
+      class="rounded-3xl p-0 w-full max-w-2xl backdrop:bg-black/35 animate-scale-in"
+    >
+      <form
+        method="dialog"
+        class="card overflow-hidden max-h-[90vh] flex flex-col"
+      >
+        <div
+          class="px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between"
+        >
+          <h4 class="text-sm font-semibold tracking-tight text-slate-900">
+            Reservar máquina
+          </h4>
+          <button
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-[0.9rem]"
+            onclick="modalReserva.close()"
+          >
+            Cerrar
+          </button>
+        </div>
+        <div class="p-5 grid md:grid-cols-2 gap-5 overflow-y-auto">
+          <div class="space-y-4">
+            <img
+              id="reservaImg"
+              class="w-full h-44 object-cover rounded-2xl border border-slate-200"
+              alt="Imagen"
+            />
+            <div class="rounded-2xl bg-slate-50/80 p-3 border border-slate-200">
+              <p
+                id="reservaNombre"
+                class="font-semibold text-sm text-slate-900"
+              ></p>
+              <p
+                id="reservaTipo"
+                class="text-[0.75rem] text-slate-500 mt-0.5"
+              ></p>
+              <p class="text-[0.78rem] mt-3 text-slate-500">
+                Precio por día:
+                <span
+                  id="reservaPrecio"
+                  class="font-semibold text-slate-900"
+                ></span>
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4 text-sm">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  Fecha inicio
+                </label>
+                <input
+                  id="rStart"
+                  type="date"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  Fecha fin
+                </label>
+                <input
+                  id="rEnd"
+                  type="date"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  Nombre cliente
+                </label>
+                <input
+                  id="rCliente"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="Nombre completo"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  DUI
+                </label>
+                <input
+                  id="rDUI"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="00000000-0"
+                  required
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  Teléfono
+                </label>
+                <input
+                  id="rTelefono"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="7XXXXXXXX"
+                />
+              </div>
+              <div>
+                <label
+                  class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+                >
+                  Observación
+                </label>
+                <input
+                  id="rObs"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                  placeholder="Opcional"
+                />
+              </div>
+            </div>
+            <div
+              class="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200 space-y-2"
+            >
+              <div class="flex items-center justify-between text-[0.8rem]">
+                <span class="font-medium text-slate-500">Días</span>
+                <span id="rDias" class="font-semibold text-slate-900">0</span>
+              </div>
+              <div class="flex items-center justify-between text-[0.8rem]">
+                <span class="font-medium text-slate-500">Total</span>
+                <span
+                  id="rTotal"
+                  class="font-semibold text-[1rem] text-slate-900"
+                  >$0.00</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="px-5 py-3 border-t border-slate-200 bg-slate-50/80 flex items-center justify-end gap-2.5"
+        >
+          <button
+            type="button"
+            class="btn-ghost"
+            onclick="modalReserva.close()"
+          >
+            Cancelar
+          </button>
+          <button id="btnConfirmarReserva" type="button" class="btn-primary">
+            Confirmar
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- MODAL DETALLES MÁQUINA -->
+    <dialog
+      id="modalDetalles"
+      class="rounded-3xl p-0 w-full max-w-4xl backdrop:bg-black/35 animate-scale-in"
+    >
+      <form
+        method="dialog"
+        class="card overflow-hidden max-h-[90vh] flex flex-col"
+      >
+        <div
+          class="px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between"
+        >
+          <h4 class="text-sm font-semibold tracking-tight text-slate-900">
+            Detalles de máquina
+          </h4>
+          <button
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-[0.9rem]"
+            onclick="modalDetalles.close()"
+          >
+            Cerrar
+          </button>
+        </div>
+
+        <div class="p-5 space-y-6 overflow-y-auto">
+          <!-- INFORMACIÓN BÁSICA -->
+          <div class="grid md:grid-cols-3 gap-5">
+            <div class="space-y-3">
+              <img
+                id="detalleImg"
+                class="w-full h-52 object-cover rounded-2xl border border-slate-200"
+                alt="Máquina"
+              />
+              <div class="space-y-2">
+                <div
+                  id="detalleBadgeEstado"
+                  class="w-full text-center py-1.5 rounded-full text-[0.7rem] font-medium border"
+                ></div>
+                <div
+                  class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200 text-center"
+                >
+                  <p class="text-[0.68rem] text-slate-400 font-semibold mb-1">
+                    Precio por día
+                  </p>
+                  <p
+                    id="detallePrecio"
+                    class="text-xl font-semibold text-slate-900"
+                  >
+                    $0
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:col-span-2 space-y-4">
+              <div>
+                <p
+                  id="detalleNombre"
+                  class="text-[1.3rem] font-semibold tracking-tight text-slate-900 mb-1"
+                ></p>
+                <p
+                  id="detalleTipo"
+                  class="text-sm text-slate-500 font-medium"
+                ></p>
+              </div>
+
+              <!-- DATOS TÉCNICOS -->
+              <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+                <h5 class="font-medium text-[0.8rem] text-slate-700 mb-3">
+                  Especificaciones
+                </h5>
+                <div class="grid grid-cols-2 gap-2 text-[0.78rem]">
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <p class="text-[0.68rem] text-slate-400 font-medium">
+                      Estado actual
+                    </p>
+                    <p
+                      id="detalleEstadoActual"
+                      class="font-medium text-slate-800 mt-0.5"
+                    >
+                      -
+                    </p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <p class="text-[0.68rem] text-slate-400 font-medium">
+                      Activa
+                    </p>
+                    <p
+                      id="detalleActiva"
+                      class="font-medium text-slate-800 mt-0.5"
+                    >
+                      -
+                    </p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <p class="text-[0.68rem] text-slate-400 font-medium">
+                      Registrada
+                    </p>
+                    <p
+                      id="detalleRegistrada"
+                      class="font-medium text-slate-800 mt-0.5"
+                    >
+                      -
+                    </p>
+                  </div>
+                  <div class="p-2 rounded-xl bg-slate-50">
+                    <p class="text-[0.68rem] text-slate-400 font-medium">
+                      Total alquileres
+                    </p>
+                    <p
+                      id="detalleTotalAlquileres"
+                      class="font-medium text-slate-800 mt-0.5"
+                    >
+                      0
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- NOTAS -->
+              <div class="rounded-2xl border border-slate-200 bg-white p-3.5">
+                <h5 class="font-medium text-[0.8rem] text-slate-700 mb-2">
+                  Notas
+                </h5>
+                <p
+                  id="detalleNotas"
+                  class="text-[0.78rem] text-slate-600 bg-slate-50 p-2.5 rounded-xl"
+                >
+                  Sin notas registradas
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABS DE DETALLES -->
+          <div
+            class="mb-2 flex items-center gap-1.5 border-b border-slate-200 overflow-x-auto pb-1 text-[0.78rem]"
+          >
+            <button
+              type="button"
+              data-detail-tab="disponibilidad"
+              class="detailTabBtn rounded-full border border-slate-900 bg-slate-900 text-slate-50 px-3 py-1.5 font-medium"
+            >
+              Disponibilidad
+            </button>
+            <button
+              type="button"
+              data-detail-tab="historial"
+              class="detailTabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3 py-1.5 font-medium"
+            >
+              Historial
+            </button>
+            <button
+              type="button"
+              data-detail-tab="rendimiento"
+              class="detailTabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3 py-1.5 font-medium"
+            >
+              Rendimiento
+            </button>
+            <button
+              type="button"
+              data-detail-tab="mantenimiento"
+              class="detailTabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3 py-1.5 font-medium"
+            >
+              Mantenimiento
+            </button>
+          </div>
+
+          <!-- CONTENIDO TABS -->
+          <div id="tab-disponibilidad" class="space-y-3 text-[0.8rem]">
+            <div class="grid md:grid-cols-2 gap-3">
+              <div
+                class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3"
+              >
+                <p class="text-[0.68rem] font-medium text-emerald-700 mb-1">
+                  Próximas disponibilidades
+                </p>
+                <p
+                  id="detalleDisponibilidades"
+                  class="text-[0.78rem] text-slate-700"
+                >
+                  Calculando...
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-amber-200 bg-amber-50/70 p-3"
+              >
+                <p class="text-[0.68rem] font-medium text-amber-700 mb-1">
+                  Próximos alquileres
+                </p>
+                <p
+                  id="detallePróximosAlquileres"
+                  class="text-[0.78rem] text-slate-700"
+                >
+                  Calculando...
+                </p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3">
+              <h6 class="font-medium text-[0.78rem] text-slate-700 mb-2">
+                Próximos 30 días
+              </h6>
+              <div
+                id="detalleCalendarioMini"
+                class="grid grid-cols-7 gap-1.5 text-center text-[0.7rem]"
+              ></div>
+            </div>
+          </div>
+
+          <div id="tab-historial" class="hidden space-y-3 text-[0.8rem]">
+            <div class="rounded-2xl border border-slate-200 bg-white p-3">
+              <h6 class="font-medium text-[0.78rem] text-slate-700 mb-2">
+                Últimos alquileres
+              </h6>
+              <div id="detalleHistorialAlquileres" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <div id="tab-rendimiento" class="hidden space-y-3 text-[0.8rem]">
+            <div class="grid md:grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-3">
+                <p class="text-[0.68rem] font-medium text-blue-700 mb-1">
+                  Ingresos totales
+                </p>
+                <p
+                  id="detalleIngresosTotales"
+                  class="text-[1.1rem] font-semibold text-slate-900"
+                >
+                  $0.00
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-purple-200 bg-purple-50/70 p-3"
+              >
+                <p class="text-[0.68rem] font-medium text-purple-700 mb-1">
+                  Tasa ocupación
+                </p>
+                <p
+                  id="detalleTasaOcupacion"
+                  class="text-[1.1rem] font-semibold text-slate-900"
+                >
+                  0%
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3"
+              >
+                <p class="text-[0.68rem] font-medium text-emerald-700 mb-1">
+                  Días alquilados
+                </p>
+                <p
+                  id="detalleDiasAlquilados"
+                  class="text-[1.1rem] font-semibold text-slate-900"
+                >
+                  0
+                </p>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-3">
+              <h6 class="font-medium text-[0.78rem] text-slate-700 mb-2">
+                Ingresos por mes
+              </h6>
+              <div id="detalleIngresosPorMes" class="space-y-1.5"></div>
+            </div>
+          </div>
+
+          <div id="tab-mantenimiento" class="hidden space-y-3 text-[0.8rem]">
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-3">
+              <h6 class="font-medium text-[0.78rem] text-amber-800 mb-2">
+                Registro de mantenimiento
+              </h6>
+              <div id="detalleMantenimiento" class="space-y-1.5"></div>
+              <p
+                id="detalleMantenimientoEmpty"
+                class="text-[0.78rem] text-slate-600 mt-1"
+              >
+                Sin registro de mantenimiento
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="px-5 py-3 border-t border-slate-200 bg-slate-50/80 flex items-center justify-end gap-2.5"
+        >
+          <button
+            type="button"
+            class="btn-ghost"
+            onclick="modalDetalles.close()"
+          >
+            Cerrar
+          </button>
+          <button
+            onclick="abrirModalMantenimiento()"
+            class="px-6 py-3 rounded-full bg-black text-white shadow"
+          >
+            Agregar mantenimiento
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- MODAL MAQUINA -->
+    <dialog
+      id="modalMaquina"
+      class="rounded-3xl p-0 w-full max-w-2xl backdrop:bg-black/35 animate-scale-in"
+    >
+      <form
+        method="dialog"
+        class="card overflow-hidden max-h-[90vh] flex flex-col"
+      >
+        <div
+          class="px-5 py-3 border-b border-slate-200 bg-white flex items-center justify-between"
+        >
+          <h4
+            id="modalMaquinaTitulo"
+            class="text-sm font-semibold tracking-tight text-slate-900"
+          >
+            Nueva máquina
+          </h4>
+          <button
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-[0.9rem]"
+            onclick="modalMaquina.close()"
+          >
+            Cerrar
+          </button>
+        </div>
+        <div class="p-5 grid md:grid-cols-2 gap-4 overflow-y-auto text-sm">
+          <div class="space-y-3.5">
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                Nombre
+              </label>
+              <input
+                id="mNombre"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                placeholder="Retro 320D"
+                required
+              />
+            </div>
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                Tipo
+              </label>
+              <select
+                id="mTipo"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              >
+                <option>Retroexcavadora</option>
+                <option>Camión de carga</option>
+                <option>Montacargas</option>
+                <option>Excavadora</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                Precio por día ($)
+              </label>
+              <input
+                id="mPrecio"
+                type="number"
+                step="0.01"
+                min="0"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              />
+            </div>
+          </div>
+          <div class="space-y-3.5">
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                URL de imagen
+              </label>
+              <input
+                id="mImg"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                placeholder="https://..."
+              />
+            </div>
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                Estado
+              </label>
+              <select
+                id="mEstado"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+              >
+                <option value="available">Disponible</option>
+                <option value="rented">Alquilada</option>
+                <option value="disabled">Desactivada</option>
+              </select>
+            </div>
+            <div>
+              <label
+                class="text-[0.7rem] font-medium text-slate-500 mb-1 block"
+              >
+                Notas
+              </label>
+              <input
+                id="mNotas"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 outline-none focus:bg-white focus:border-slate-400 focus:ring-2 focus:ring-slate-900/5"
+                placeholder="Opcional"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          class="px-5 py-3 border-t border-slate-200 bg-slate-50/80 flex items-center justify-between gap-3 text-[0.8rem]"
+        >
+          <label class="flex items-center gap-2 text-slate-600 select-none">
+            <input
+              id="mActiva"
+              type="checkbox"
+              class="rounded border-slate-300 text-slate-900"
+              checked
+            />
+            Activa (no eliminada)
+          </label>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              class="btn-ghost"
+              onclick="modalMaquina.close()"
+            >
+              Cancelar
+            </button>
+            <button id="btnGuardarMaquina" type="button" class="btn-primary">
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- TOAST minimal -->
+    <div
+      id="toast"
+      class="fixed bottom-4 right-4 md:bottom-6 md:right-6 hidden animate-slide-down"
+    >
+      <div
+        class="px-4 py-2.5 rounded-2xl bg-slate-900 text-slate-50 shadow-soft text-[0.78rem] font-medium flex items-center gap-2"
+        id="toastMsg"
+      >
+        <span
+          class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"
+        ></span>
+        <span>Hecho</span>
+      </div>
+    </div>
+
+    <script>
+      // Simular loading
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loadingScreen").classList.add("hidden");
+        }, 1000);
+      });
+
+      // UTILIDADES
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+      const money = (v) =>
+        new Intl.NumberFormat("es-SV", {
+          style: "currency",
+          currency: "USD",
+        }).format(+v || 0);
+      const fmtDate = (d) => new Date(d).toISOString().slice(0, 10);
+      const diffDays = (a, b) =>
+        Math.max(
+          1,
+          Math.ceil((new Date(b) - new Date(a)) / (1000 * 60 * 60 * 24)) + 0
+        );
+      const uid = () =>
+        crypto.randomUUID
+          ? crypto.randomUUID()
+          : Math.random().toString(36).slice(2);
+      const showToast = (msg) => {
+        const t = $("#toast");
+        $("#toastMsg").innerHTML =
+          '<span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span><span>' +
+          msg +
+          "</span>";
+        t.classList.remove("hidden");
+        setTimeout(() => t.classList.add("hidden"), 2000);
+      };
+
+      // PERSISTENCIA
+      const store = {
+        get() {
+          const data = JSON.parse(localStorage.getItem("omar:data") || "{}");
+          if (!data.machines) data.machines = [];
+          if (!data.rentals) data.rentals = [];
+          return data;
+        },
+        set(data) {
+          localStorage.setItem("omar:data", JSON.stringify(data));
+        },
+        seed() {
+          const data = this.get();
+          if (data.machines.length) return;
+          data.machines = [
+            {
+              id: uid(),
+              name: "Retroexcavadora CAT 320D",
+              type: "Retroexcavadora",
+              pricePerDay: 180.0,
+              status: "available",
+              active: true,
+              photo: "https://picsum.photos/seed/cat320/800/500",
+              notes: "",
+            },
+            {
+              id: uid(),
+              name: "Camión de carga HINO 8t",
+              type: "Camión de carga",
+              pricePerDay: 140.0,
+              status: "available",
+              active: true,
+              photo: "https://picsum.photos/seed/hino/800/500",
+              notes: "",
+            },
+            {
+              id: uid(),
+              name: "Montacargas Toyota 3t",
+              type: "Montacargas",
+              pricePerDay: 95.0,
+              status: "available",
+              active: true,
+              photo: "https://picsum.photos/seed/toy3t/800/500",
+              notes: "",
+            },
+            {
+              id: uid(),
+              name: "Excavadora Komatsu 200",
+              type: "Excavadora",
+              pricePerDay: 220.0,
+              status: "disabled",
+              active: false,
+              photo: "https://picsum.photos/seed/k200/800/500",
+              notes: "En mantenimiento",
+            },
+          ];
+          this.set(data);
+        },
+      };
+
+      // Auth
+      const auth = {
+        key: "omar:auth",
+        login(email, pass) {
+          if (email === "admin@demo.com" && pass === "admin123") {
+            localStorage.setItem(this.key, JSON.stringify({ email }));
+            return true;
+          }
+          return false;
+        },
+        logout() {
+          localStorage.removeItem(this.key);
+        },
+        me() {
+          try {
+            return JSON.parse(localStorage.getItem(this.key));
+          } catch {
+            return null;
+          }
+        },
+      };
+
+      // RENDER CATALOGO
+      function renderCatalogo() {
+        const { machines } = store.get();
+        const q = $("#q").value.trim().toLowerCase();
+        const tipo = $("#filtroTipo").value;
+        const cont = $("#catalogo");
+        cont.innerHTML = "";
+
+        const visibles = machines.filter(
+          (m) =>
+            m.active &&
+            (tipo ? m.type === tipo : true) &&
+            (q
+              ? m.name.toLowerCase().includes(q) ||
+                m.type.toLowerCase().includes(q)
+              : true)
+        );
+
+        $("#badgeDisponibles").textContent = machines.filter(
+          (m) => m.active && m.status === "available"
+        ).length;
+        $("#badgeAlquiladas").textContent = machines.filter(
+          (m) => m.status === "rented"
+        ).length;
+        $("#badgeDesactivadas").textContent = machines.filter(
+          (m) => !m.active || m.status === "disabled"
+        ).length;
+
+        if (!visibles.length) {
+          cont.innerHTML = `<div class="col-span-full card p-10 text-center">
+            <p class="text-3xl mb-3">🔍</p>
+            <p class="text-sm text-slate-500 font-medium">No hay resultados que coincidan con tu búsqueda.</p>
+          </div>`;
+          return;
+        }
+
+        visibles.forEach((m, idx) => {
+          const card = document.createElement("article");
+          card.className =
+            "card card-hover flex flex-col overflow-hidden animate-fade-in";
+          card.style.animationDelay = `${idx * 40}ms`;
+          const unavailable = m.status !== "available";
+          card.innerHTML = `
+          <div class="relative h-44 overflow-hidden">
+            <img src="${
+              m.photo ||
+              "https://picsum.photos/seed/m/" +
+                Math.random().toString().slice(2, 6) +
+                "/800/500"
+            }" class="w-full h-full object-cover" alt="${m.name}">
+            ${
+              unavailable
+                ? '<span class="absolute top-3 right-3 rounded-full border border-amber-200 bg-amber-50/90 text-amber-700 px-3 py-1 text-[0.68rem] font-medium">No disponible</span>'
+                : '<span class="absolute top-3 right-3 rounded-full border border-emerald-200 bg-emerald-50/90 text-emerald-700 px-3 py-1 text-[0.68rem] font-medium">Disponible</span>'
+            }
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="font-semibold text-sm text-slate-900">${m.name}</h4>
+                <p class="text-[0.75rem] text-slate-500 mt-0.5">${m.type}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[0.68rem] text-slate-400">Desde</p>
+                <p class="text-lg font-semibold text-slate-900">${money(
+                  m.pricePerDay
+                )}</p>
+                <p class="text-[0.68rem] text-slate-400">/día</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 mt-auto">
+              <button ${unavailable ? "disabled" : ""} data-mid="${
+            m.id
+          }" class="btn-primary flex-1 justify-center inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed">Agendar</button>
+              <button type="button" data-mid="${
+                m.id
+              }" class="btn-ghost px-3 py-2 text-[0.78rem]">Detalles</button>
+            </div>
+          </div>`;
+          cont.appendChild(card);
+        });
+
+        $$(".btn-primary[data-mid]").forEach((b) =>
+          b.addEventListener("click", (e) =>
+            abrirModalReserva(e.target.dataset.mid)
+          )
+        );
+
+        $$("button.btn-ghost[data-mid]").forEach((b) =>
+          b.addEventListener("click", (e) =>
+            abrirModalDetalles(e.target.dataset.mid)
+          )
+        );
+      }
+
+      function maquinaPorId(id) {
+        return store.get().machines.find((m) => m.id === id);
+      }
+
+      function abrirModalDetalles(machineId) {
+        maquinaActualDetalles = machineId;
+
+        const data = store.get();
+        const m = data.machines.find((x) => x.id === machineId);
+        if (!m) return;
+
+        // Información básica
+        $("#detalleImg").src = m.photo;
+        $("#detalleNombre").textContent = m.name;
+        $("#detalleTipo").textContent = m.type;
+        $("#detallePrecio").textContent = money(m.pricePerDay);
+        $("#detalleNotas").textContent = m.notes || "Sin notas registradas";
+        $("#detalleEstadoActual").textContent =
+          m.status === "available"
+            ? "Disponible"
+            : m.status === "rented"
+            ? "Alquilada"
+            : "Desactivada";
+        $("#detalleActiva").textContent = m.active ? "Sí" : "No";
+        $("#detalleRegistrada").textContent = new Date(m.id).toLocaleDateString(
+          "es-SV"
+        );
+
+        // Badge estado
+        const badge = document.getElementById("detalleBadgeEstado");
+        if (m.status === "available") {
+          badge.className =
+            "w-full text-center py-1.5 rounded-full text-[0.7rem] font-medium border border-emerald-200 bg-emerald-50/80 text-emerald-700";
+          badge.textContent = "Disponible";
+        } else if (m.status === "rented") {
+          badge.className =
+            "w-full text-center py-1.5 rounded-full text-[0.7rem] font-medium border border-amber-200 bg-amber-50/80 text-amber-700";
+          badge.textContent = "Alquilada";
+        } else {
+          badge.className =
+            "w-full text-center py-1.5 rounded-full text-[0.7rem] font-medium border border-slate-200 bg-slate-50/80 text-slate-600";
+          badge.textContent = "Desactivada";
+        }
+
+        // Alquileres relacionados
+        const alquileresMaquina = data.rentals.filter(
+          (r) => r.machineId === machineId
+        );
+        $("#detalleTotalAlquileres").textContent = alquileresMaquina.length;
+
+        // DISPONIBILIDAD
+        const proximosAlq = alquileresMaquina
+          .filter((r) => r.status === "active")
+          .slice(0, 2);
+
+        if (proximosAlq.length === 0) {
+          $("#detalleDisponibilidades").innerHTML =
+            '<span class="text-emerald-700">Completamente disponible</span>';
+          $("#detallePróximosAlquileres").innerHTML =
+            '<span class="text-slate-600">Sin alquileres activos</span>';
+        } else {
+          $("#detalleDisponibilidades").innerHTML = proximosAlq
+            .map(
+              (r) =>
+                `${fmtDate(r.endDate)} (se libera en ${diffDays(
+                  new Date(),
+                  r.endDate
+                )} días)`
+            )
+            .join("<br>");
+          $("#detallePróximosAlquileres").innerHTML = proximosAlq
+            .map((r) => `${fmtDate(r.startDate)} → ${fmtDate(r.endDate)}`)
+            .join("<br>");
+        }
+
+        // Calendario mini 30 días
+        const calMini = document.getElementById("detalleCalendarioMini");
+        calMini.innerHTML = "";
+        const hoy = new Date();
+        for (let i = 0; i < 30; i++) {
+          const fecha = new Date(hoy);
+          fecha.setDate(fecha.getDate() + i);
+          const ocupada = alquileresMaquina.some((r) =>
+            fechasTraslape(r.startDate, r.endDate, fecha, fecha)
+          );
+          const day = document.createElement("div");
+          day.className =
+            "p-1.5 rounded-lg font-medium " +
+            (ocupada
+              ? "bg-amber-100 text-amber-800"
+              : "bg-emerald-50 text-emerald-700");
+          day.textContent = fecha.getDate();
+          calMini.appendChild(day);
+        }
+
+        // HISTORIAL
+        const historialCont = document.getElementById(
+          "detalleHistorialAlquileres"
+        );
+        historialCont.innerHTML = "";
+        alquileresMaquina
+          .slice(-6)
+          .reverse()
+          .forEach((r) => {
+            const item = document.createElement("div");
+            item.className =
+              "p-2.5 rounded-xl border border-slate-200 bg-slate-50";
+            item.innerHTML = `
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="font-medium text-slate-800">${r.customer.name}</span>
+              <span class="px-2 py-0.5 rounded-full text-[0.68rem] font-medium ${
+                r.status === "active"
+                  ? "bg-emerald-100 text-emerald-700"
+                  : r.status === "completed"
+                  ? "bg-blue-100 text-blue-700"
+                  : "bg-slate-100 text-slate-700"
+              }">${r.status}</span>
+            </div>
+            <div class="text-[0.7rem] text-slate-500">
+              ${fmtDate(r.startDate)} → ${fmtDate(r.endDate)} (${
+              r.totalDays
+            } días)
+            </div>
+            <div class="text-[0.78rem] font-medium text-slate-900 mt-0.5">${money(
+              r.totalCost
+            )}</div>`;
+            historialCont.appendChild(item);
+          });
+
+        // RENDIMIENTO
+        const ingresosActivos = alquileresMaquina
+          .filter((r) => r.status === "active" || r.status === "completed")
+          .reduce((acc, r) => acc + r.totalCost, 0);
+        const diasAlquilados = alquileresMaquina
+          .filter((r) => r.status === "active" || r.status === "completed")
+          .reduce((acc, r) => acc + r.totalDays, 0);
+        const tasaOcupacion = Math.round((diasAlquilados / 365) * 100);
+
+        $("#detalleIngresosTotales").textContent = money(ingresosActivos);
+        $("#detalleTasaOcupacion").textContent = tasaOcupacion + "%";
+        $("#detalleDiasAlquilados").textContent = diasAlquilados;
+
+        // Ingresos por mes
+        const ingresosPorMes = {};
+        alquileresMaquina
+          .filter((r) => r.status === "completed")
+          .forEach((r) => {
+            const mes = new Date(r.startDate).toLocaleDateString("es-SV", {
+              year: "numeric",
+              month: "long",
+            });
+            ingresosPorMes[mes] = (ingresosPorMes[mes] || 0) + r.totalCost;
+          });
+
+        const ingresosPorMesCont = document.getElementById(
+          "detalleIngresosPorMes"
+        );
+        ingresosPorMesCont.innerHTML = "";
+        Object.entries(ingresosPorMes)
+          .slice(-6)
+          .reverse()
+          .forEach(([mes, total]) => {
+            const item = document.createElement("div");
+            item.className =
+              "flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200";
+            item.innerHTML = `
+            <span class="font-medium text-slate-700">${mes}</span>
+            <span class="font-semibold text-slate-900">${money(total)}</span>`;
+            ingresosPorMesCont.appendChild(item);
+          });
+
+        // MANTENIMIENTO
+        const mantenimientoCont = document.getElementById(
+          "detalleMantenimiento"
+        );
+        const mantenimientoEmpty = document.getElementById(
+          "detalleMantenimientoEmpty"
+        );
+        mantenimientoCont.innerHTML = "";
+        const mantenimientos = m.mantenimientos || [];
+
+        if (mantenimientos.length === 0) {
+          mantenimientoEmpty.style.display = "block";
+        } else {
+          mantenimientoEmpty.style.display = "none";
+          mantenimientos
+            .slice(-5)
+            .reverse()
+            .forEach((mant) => {
+              const item = document.createElement("div");
+              item.className =
+                "p-2.5 rounded-xl bg-white border border-amber-200";
+              item.innerHTML = `
+            <div class="flex items-center justify-between mb-0.5">
+              <span class="font-medium text-slate-800">${
+                mant.tipo || "Mantenimiento"
+              }</span>
+              <span class="text-[0.68rem] text-slate-500">${new Date(
+                mant.fecha
+              ).toLocaleDateString("es-SV")}</span>
+            </div>
+            <p class="text-[0.75rem] text-slate-600">${
+              mant.descripcion || "-"
+            }</p>`;
+              mantenimientoCont.appendChild(item);
+            });
+        }
+
+        // Tabs de detalles
+        $$(".detailTabBtn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            $$(".detailTabBtn").forEach((b) => {
+              b.className =
+                "detailTabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3 py-1.5 font-medium";
+            });
+            btn.className =
+              "detailTabBtn rounded-full border border-slate-900 bg-slate-900 text-slate-50 px-3 py-1.5 font-medium";
+
+            const tabId = btn.dataset.detailTab;
+            $$(
+              "#tab-disponibilidad, #tab-historial, #tab-rendimiento, #tab-mantenimiento"
+            ).forEach((tab) => tab.classList.add("hidden"));
+            $(`#tab-${tabId}`).classList.remove("hidden");
+          });
+        });
+
+        modalDetalles.showModal();
+      }
+      let mantenimientoMachineId = null;
+
+      function abrirModalReserva(machineId) {
+        const m = maquinaPorId(machineId);
+        if (!m) return;
+        $("#reservaImg").src = m.photo;
+        $("#reservaNombre").textContent = m.name;
+        $("#reservaTipo").textContent = m.type;
+        $("#reservaPrecio").textContent = money(m.pricePerDay);
+        $("#rStart").value = fmtDate(new Date());
+        $("#rEnd").value = fmtDate(new Date(Date.now() + 86400000));
+        $("#rCliente").value = "";
+        $("#rDUI").value = "";
+        $("#rTelefono").value = "";
+        $("#rObs").value = "";
+        actualizarResumenReserva(m.id);
+        modalReserva.showModal();
+        $("#btnConfirmarReserva").onclick = () => confirmarReserva(m.id);
+        $("#rStart").oninput = () => actualizarResumenReserva(m.id);
+        $("#rEnd").oninput = () => actualizarResumenReserva(m.id);
+      }
+
+      function fechasTraslape(a1, a2, b1, b2) {
+        return new Date(a1) <= new Date(b2) && new Date(b1) <= new Date(a2);
+      }
+
+      function actualizarResumenReserva(mid) {
+        const m = maquinaPorId(mid);
+        const start = $("#rStart").value;
+        const end = $("#rEnd").value;
+        const dias = Math.max(
+          1,
+          Math.ceil((new Date(end) - new Date(start)) / 86400000)
+        );
+        $("#rDias").textContent = dias;
+        $("#rTotal").textContent = money(dias * (m?.pricePerDay || 0));
+      }
+
+      function confirmarReserva(mid) {
+        const data = store.get();
+        const m = data.machines.find((x) => x.id === mid);
+        const start = $("#rStart").value;
+        const end = $("#rEnd").value;
+        const cliente = $("#rCliente").value.trim();
+        const dui = $("#rDUI").value.trim();
+        if (!cliente || !dui) {
+          showToast("Completa nombre y DUI");
+          return;
+        }
+
+        const solapa = data.rentals.some(
+          (r) =>
+            r.machineId === mid &&
+            r.status === "active" &&
+            fechasTraslape(r.startDate, r.endDate, start, end)
+        );
+        if (solapa) {
+          showToast("Fechas no disponibles");
+          return;
+        }
+
+        const dias = Math.max(
+          1,
+          Math.ceil((new Date(end) - new Date(start)) / 86400000)
+        );
+        const total = dias * (m.pricePerDay || 0);
+        const rental = {
+          id: uid(),
+          machineId: mid,
+          customer: {
+            name: cliente,
+            dui,
+            phone: $("#rTelefono").value.trim() || "",
+            note: $("#rObs").value.trim() || "",
+          },
+          startDate: start,
+          endDate: end,
+          totalDays: dias,
+          totalCost: total,
+          status: "active",
+          createdAt: new Date().toISOString(),
+        };
+        data.rentals.push(rental);
+        m.status = "rented";
+        store.set(data);
+        modalReserva.close();
+        showToast("Reserva creada");
+        renderCatalogo();
+        renderMisReservas();
+        if (!$("#admin").classList.contains("hidden")) {
+          renderAdmin();
+        }
+      }
+
+      // MIS RESERVAS
+      function renderMisReservas() {
+        const { rentals, machines } = store.get();
+        const cont = $("#listaMisReservas");
+        cont.innerHTML = "";
+        const list = rentals.slice().reverse();
+        if (!list.length) {
+          cont.innerHTML =
+            '<div class="card p-9 text-center"><p class="text-2xl mb-2">📭</p><p class="text-sm text-slate-500 font-medium">Aún no tienes reservas activas.</p></div>';
+          return;
+        }
+        list.forEach((r, idx) => {
+          const m = machines.find((x) => x.id === r.machineId);
+          const card = document.createElement("div");
+          card.className =
+            "card card-hover p-4 md:p-5 space-y-3 animate-fade-in";
+          card.style.animationDelay = `${idx * 40}ms`;
+          card.innerHTML = `
+          <img src="${
+            m?.photo || "https://picsum.photos/seed/x/800/500"
+          }" class="w-full h-32 object-cover rounded-2xl border border-slate-200 mb-2" alt="img"/>
+          <div class="grid md:grid-cols-4 gap-3">
+            <div>
+              <p class="text-[0.68rem] font-medium text-slate-400 mb-1">Máquina</p>
+              <p class="font-semibold text-sm text-slate-900">${
+                m?.name || "-"
+              }</p>
+              <p class="text-[0.72rem] text-slate-500">${m?.type || ""}</p>
+            </div>
+            <div>
+              <p class="text-[0.68rem] font-medium text-slate-400 mb-1">Cliente</p>
+              <p class="font-semibold text-sm text-slate-900">${
+                r.customer.name
+              }</p>
+              <p class="text-[0.72rem] text-slate-500">DUI ${r.customer.dui}</p>
+            </div>
+            <div>
+              <p class="text-[0.68rem] font-medium text-slate-400 mb-1">Período</p>
+              <p class="font-medium text-[0.8rem] text-slate-900">${fmtDate(
+                r.startDate
+              )} → ${fmtDate(r.endDate)}</p>
+              <p class="text-[0.72rem] text-slate-500">${r.totalDays} días</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[0.68rem] font-medium text-slate-400 mb-1">Total</p>
+              <p class="font-semibold text-lg text-slate-900">${money(
+                r.totalCost
+              )}</p>
+            </div>
+          </div>`;
+          cont.appendChild(card);
+        });
+      }
+
+      // ADMIN
+      function ensureAdminUI() {
+        const user = auth.me();
+        $("#adminLogin").classList.toggle("hidden", !!user);
+        $("#adminApp").classList.toggle("hidden", !user);
+        if (user) {
+          $("#logueadoComo").textContent = `Conectado como ${user.email}`;
+          renderAdmin();
+        }
+      }
+
+      function renderAdmin() {
+        renderStats();
+        renderGridMaquinas();
+        renderTablaAlquileres();
+        renderCalendario();
+      }
+
+      function renderStats() {
+        const { machines, rentals } = store.get();
+        $("#statTotal").textContent = machines.length;
+        $("#statDisp").textContent = machines.filter(
+          (m) => m.active && m.status === "available"
+        ).length;
+        $("#statAlq").textContent = machines.filter(
+          (m) => m.status === "rented"
+        ).length;
+        const ingresos = rentals
+          .filter((r) => r.status === "active")
+          .reduce((acc, r) => acc + r.totalCost, 0);
+        $("#statIngresos").textContent = money(ingresos);
+      }
+
+      function badgeEstado(estado) {
+        if (estado === "available")
+          return '<span class="px-2.5 py-1 text-[0.68rem] rounded-full border border-emerald-200 bg-emerald-50/80 text-emerald-700 font-medium">Disponible</span>';
+        if (estado === "rented")
+          return '<span class="px-2.5 py-1 text-[0.68rem] rounded-full border border-amber-200 bg-amber-50/80 text-amber-700 font-medium">Alquilada</span>';
+        return '<span class="px-2.5 py-1 text-[0.68rem] rounded-full border border-slate-200 bg-slate-50/80 text-slate-600 font-medium">Desactivada</span>';
+      }
+
+      function renderGridMaquinas() {
+        const { machines } = store.get();
+        const q = $("#adminBuscar").value?.toLowerCase() || "";
+        const est = $("#adminFiltroEstado").value || "";
+        const cont = $("#gridAdminMaquinas");
+        cont.innerHTML = "";
+        let list = machines.slice();
+        if (q)
+          list = list.filter((m) =>
+            (m.name + m.type).toLowerCase().includes(q)
+          );
+        if (est) list = list.filter((m) => m.status === est);
+        if (!list.length) {
+          cont.innerHTML =
+            '<div class="col-span-full card p-7 text-center text-sm text-slate-500">Sin registros.</div>';
+          return;
+        }
+
+        list.forEach((m, idx) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className =
+            "text-left card card-hover overflow-hidden animate-fade-in";
+          card.style.animationDelay = `${idx * 40}ms`;
+          card.innerHTML = `
+          <div class="relative h-36">
+            <img src="${m.photo}" class="w-full h-full object-cover" alt="${
+            m.name
+          }">
+            <div class="absolute top-3 left-3">${badgeEstado(m.status)}</div>
+            ${
+              !m.active
+                ? '<div class="absolute top-3 right-3 px-2 py-1 text-[0.65rem] rounded-full bg-slate-900/75 text-slate-50 font-medium">Eliminada</div>'
+                : ""
+            }
+          </div>
+          <div class="p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-1">
+              <div>
+                <p class="font-semibold text-[0.82rem] text-slate-900">${
+                  m.name
+                }</p>
+                <p class="text-[0.72rem] text-slate-500">${m.type}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[0.68rem] text-slate-400">Precio</p>
+                <p class="font-semibold text-[0.9rem] text-slate-900">${money(
+                  m.pricePerDay
+                )}</p>
+              </div>
+            </div>
+          </div>`;
+          card.addEventListener("click", () => abrirModalMaquina(m.id));
+          cont.appendChild(card);
+        });
+      }
+
+      function abrirModalMaquina(id) {
+        const edit = !!id;
+        const data = store.get();
+        let m = {
+          id: uid(),
+          name: "",
+          type: "Retroexcavadora",
+          pricePerDay: 0,
+          status: "available",
+          active: true,
+          photo: "",
+          notes: "",
+        };
+        if (edit) m = data.machines.find((x) => x.id === id) || m;
+
+        $("#modalMaquinaTitulo").textContent = edit
+          ? "Editar máquina"
+          : "Nueva máquina";
+        $("#mNombre").value = m.name;
+        $("#mTipo").value = m.type;
+        $("#mPrecio").value = m.pricePerDay;
+        $("#mImg").value = m.photo;
+        $("#mEstado").value = m.status;
+        $("#mNotas").value = m.notes || "";
+        $("#mActiva").checked = !!m.active;
+
+        modalMaquina.showModal();
+        $("#btnGuardarMaquina").onclick = () => {
+          m.name = $("#mNombre").value.trim() || "Sin nombre";
+          m.type = $("#mTipo").value;
+          m.pricePerDay = parseFloat($("#mPrecio").value) || 0;
+          m.photo =
+            $("#mImg").value ||
+            "https://picsum.photos/seed/" + m.id + "/800/500";
+          m.status = $("#mEstado").value;
+          m.notes = $("#mNotas").value.trim();
+          m.active = $("#mActiva").checked;
+
+          if (edit) {
+            const idx = data.machines.findIndex((x) => x.id === m.id);
+            if (idx > -1) data.machines[idx] = m;
+          } else {
+            data.machines.push(m);
+          }
+          store.set(data);
+          modalMaquina.close();
+          showToast("Máquina guardada");
+          renderCatalogo();
+          renderAdmin();
+        };
+      }
+
+      function renderTablaAlquileres() {
+        const { rentals, machines } = store.get();
+        const est = $("#filtroAlquilerEstado").value || "";
+        const tbody = $("#tbodyAlquileres");
+        tbody.innerHTML = "";
+        let list = rentals.slice().reverse();
+        if (est) list = list.filter((r) => r.status === est);
+        let i = 1;
+        for (const r of list) {
+          const m = machines.find((x) => x.id === r.machineId);
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-slate-50 transition-colors";
+          tr.innerHTML = `
+          <td class="p-3 font-medium text-slate-700">${i++}</td>
+          <td class="p-3 font-medium text-slate-900">${m?.name || "-"}</td>
+          <td class="p-3 text-slate-700">${r.customer.name}</td>
+          <td class="p-3 text-slate-500">${r.customer.dui}</td>
+          <td class="p-3 text-[0.78rem] text-slate-700">${fmtDate(
+            r.startDate
+          )} → ${fmtDate(r.endDate)}</td>
+          <td class="p-3 font-medium text-slate-700">${r.totalDays}</td>
+          <td class="p-3 font-medium text-slate-900">${money(r.totalCost)}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-1 rounded-full text-[0.68rem] font-medium ${
+              r.status === "active"
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                : r.status === "completed"
+                ? "bg-blue-50 text-blue-700 border border-blue-200"
+                : "bg-slate-50 text-slate-700 border border-slate-200"
+            }">${r.status}</span>
+          </td>
+          <td class="p-3">
+            <div class="flex items-center gap-1.5">
+              ${
+                r.status === "active"
+                  ? `<button class="px-2.5 py-1 text-[0.7rem] rounded-full bg-emerald-600 text-slate-50 font-medium" data-accion="completar" data-id="${r.id}">Devolver</button>`
+                  : ""
+              }
+              ${
+                r.status === "active"
+                  ? `<button class="px-2.5 py-1 text-[0.7rem] rounded-full bg-rose-600 text-slate-50 font-medium" data-accion="cancelar" data-id="${r.id}">Cancelar</button>`
+                  : ""
+              }
+              <button class="px-2.5 py-1 text-[0.7rem] rounded-full border border-slate-200 text-slate-600 font-medium" data-accion="borrar" data-id="${
+                r.id
+              }">Eliminar</button>
+            </div>
+          </td>`;
+          tbody.appendChild(tr);
+        }
+
+        tbody.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", (e) => {
+            const id = e.target.dataset.id;
+            const accion = e.target.dataset.accion;
+            const data = store.get();
+            const r = data.rentals.find((x) => x.id === id);
+            if (!r) return;
+            if (accion === "completar") {
+              r.status = "completed";
+              const m = data.machines.find((x) => x.id === r.machineId);
+              const tieneOtro = data.rentals.some(
+                (o) =>
+                  o.machineId === m.id &&
+                  o.status === "active" &&
+                  fechasTraslape(o.startDate, o.endDate, new Date(), new Date())
+              );
+              if (!tieneOtro) m.status = "available";
+              showToast("Alquiler completado");
+            }
+            if (accion === "cancelar") {
+              r.status = "cancelled";
+              const m = data.machines.find((x) => x.id === r.machineId);
+              const activos = data.rentals.some(
+                (o) => o.machineId === m.id && o.status === "active"
+              );
+              if (!activos) m.status = "available";
+              showToast("Alquiler cancelado");
+            }
+            if (accion === "borrar") {
+              if (!confirm("¿Eliminar este registro de alquiler?")) return;
+              const idx = data.rentals.findIndex((x) => x.id === id);
+              data.rentals.splice(idx, 1);
+              showToast("Registro eliminado");
+            }
+            store.set(data);
+            renderAdmin();
+            renderCatalogo();
+            renderMisReservas();
+          });
+        });
+      }
+
+      function renderCalendario() {
+        const { rentals, machines } = store.get();
+        const cont = $("#calendario");
+        cont.innerHTML = "";
+        const porMaquina = {};
+        for (const r of rentals) {
+          (porMaquina[r.machineId] = porMaquina[r.machineId] || []).push(r);
+        }
+        const ids = Object.keys(porMaquina);
+        if (!ids.length) {
+          cont.innerHTML =
+            '<div class="card p-7 text-center text-sm text-slate-500 col-span-full">Sin eventos registrados.</div>';
+          return;
+        }
+        ids.forEach((id, idx) => {
+          const m = machines.find((x) => x.id === id);
+          const card = document.createElement("div");
+          card.className = "card p-4 space-y-3 animate-fade-in";
+          card.style.animationDelay = `${idx * 40}ms`;
+          card.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <p class="font-semibold text-[0.9rem] text-slate-900">${
+                m?.name || "-"
+              }</p>
+              <p class="text-[0.72rem] text-slate-500">${m?.type || ""}</p>
+            </div>
+            <div>${badgeEstado(m?.status || "disabled")}</div>
+          </div>
+          <div class="space-y-1.5 text-[0.78rem]">${porMaquina[id]
+            .map(
+              (r) => `
+            <div class="p-2.5 rounded-xl border ${
+              r.status === "active"
+                ? "bg-amber-50 border-amber-200"
+                : "bg-slate-50 border-slate-200"
+            }">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="font-medium text-slate-800">${fmtDate(
+                  r.startDate
+                )} → ${fmtDate(r.endDate)} (${r.totalDays} días)</span>
+                <span class="font-semibold text-slate-900">${money(
+                  r.totalCost
+                )}</span>
+              </div>
+              <div class="text-[0.7rem] text-slate-500 font-medium">${
+                r.customer.name
+              } · DUI ${r.customer.dui} · ${r.status}</div>
+            </div>`
+            )
+            .join("")}</div>`;
+          cont.appendChild(card);
+        });
+      }
+
+      // EVENTOS GLOBALES
+      document.addEventListener("DOMContentLoaded", () => {
+        store.seed();
+        renderCatalogo();
+        renderMisReservas();
+        ensureAdminUI();
+
+        $("#q").addEventListener("input", renderCatalogo);
+        $("#filtroTipo").addEventListener("change", renderCatalogo);
+
+        // Navegación
+        $("#btnIrCatalogo").onclick = () => {
+          $("#catalogo").classList.remove("hidden");
+          $("#misReservas").classList.add("hidden");
+          document.getElementById("admin").classList.add("hidden");
+        };
+        $("#btnIrMisReservas").onclick = () => {
+          $("#misReservas").classList.remove("hidden");
+          $("#catalogo").classList.add("hidden");
+          document.getElementById("admin").classList.add("hidden");
+          renderMisReservas();
+        };
+        $("#btnAbrirAdmin").onclick = () => {
+          document.getElementById("admin").classList.remove("hidden");
+          $("#catalogo").classList.add("hidden");
+          $("#misReservas").classList.add("hidden");
+          ensureAdminUI();
+        };
+
+        // Login
+        $("#btnLogin").onclick = () => {
+          const ok = auth.login(
+            $("#adminEmail").value.trim(),
+            $("#adminPass").value.trim()
+          );
+          if (!ok) {
+            showToast("Credenciales inválidas");
+            return;
+          }
+          ensureAdminUI();
+          showToast("Bienvenido al panel");
+        };
+        $("#btnLogout").onclick = () => {
+          auth.logout();
+          ensureAdminUI();
+          showToast("Sesión cerrada");
+        };
+
+        // Filtros admin
+        $("#adminBuscar").addEventListener("input", renderGridMaquinas);
+        $("#adminFiltroEstado").addEventListener("change", renderGridMaquinas);
+
+        // Agregar máquina
+        $("#btnNuevaMaquina").onclick = () => abrirModalMaquina(null);
+
+        // Alquileres
+        $("#filtroAlquilerEstado").addEventListener(
+          "change",
+          renderTablaAlquileres
+        );
+        $("#btnExportJSON").onclick = () => {
+          const data = store.get();
+          const blob = new Blob([JSON.stringify(data, null, 2)], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "backup_omars_rent.json";
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast("Backup descargado");
+        };
+
+        // Mis reservas
+        $("#btnLimpiarMisReservas").onclick = () => {
+          showToast("Vista actualizada");
+          renderMisReservas();
+        };
+
+        // Tabs admin
+        $$(".tabBtn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            $$(".tabBtn").forEach((b) => {
+              b.className =
+                "tabBtn rounded-full border border-slate-200 bg-white text-slate-600 px-3.5 py-1.5 text-[0.8rem] font-medium";
+            });
+            btn.className =
+              "tabBtn rounded-full border border-slate-900 bg-slate-900 text-slate-50 px-3.5 py-1.5 text-[0.8rem] font-medium";
+
+            const tabId = btn.dataset.tab;
+            $$("#tabMaquinas, #tabAlquileres, #tabCalendario").forEach((tab) =>
+              tab.classList.add("hidden")
+            );
+            $(tabId).classList.remove("hidden");
+          });
+        });
+      });
+
+      function abrirModalMantenimiento() {
+        // GUARDAR EL ID DE LA MÁQUINA ACTUAL QUE ESTÁS VIENDO
+        mantenimientoMachineId = maquinaActualDetalles;
+
+        const modal = document.getElementById("modalMantenimiento");
+        modal.classList.remove("pointer-events-none");
+        setTimeout(() => {
+          modal.classList.remove("opacity-0");
+          modal.querySelector("div").classList.remove("scale-95");
+        }, 10);
+      }
+
+      function cerrarModalMantenimiento() {
+        const modal = document.getElementById("modalMantenimiento");
+        modal.classList.add("opacity-0");
+        modal.querySelector("div").classList.add("scale-95");
+        setTimeout(() => {
+          modal.classList.add("pointer-events-none");
+        }, 300);
+      }
+
+      function guardarMantenimiento() {
+        const tipo = document
+          .getElementById("tipoMantenimientoInput")
+          .value.trim();
+        if (!tipo) {
+          alert("Ingrese el tipo de mantenimiento.");
+          return;
+        }
+
+        const data = store.get();
+        const m = data.machines.find((x) => x.id === mantenimientoMachineId);
+
+        if (!m) {
+          alert("Error: no se encontró la máquina.");
+          return;
+        }
+
+        if (!m.mantenimientos) m.mantenimientos = [];
+
+        m.mantenimientos.push({
+          id: uid(),
+          tipo,
+          descripcion: "",
+          fecha: new Date().toISOString(),
+        });
+
+        store.set(data);
+
+        cerrarModalMantenimiento();
+        showToast("Mantenimiento agregado");
+        document.getElementById("tipoMantenimientoInput").value = "";
+
+        // Recargar modal detalles para que se actualice
+        abrirModalDetalles(mantenimientoMachineId);
+      }
+    </script>
+  </body>
+
+  <!-- moodal agregar mantenimiento -->
+  <!-- Modal agregar mantenimiento -->
+  <div
+    id="modalMantenimiento"
+    class="fixed inset-0 bg-black/40 flex items-center justify-center z-[999] opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    <div
+      class="bg-[#f5f5f7] w-full max-w-md rounded-2xl shadow-xl border border-[#e5e5e5] p-6 transform scale-95 transition-all duration-300"
+    >
+      <!-- Título -->
+      <h2
+        class="text-xl font-semibold text-gray-900 mb-4"
+        style="font-family: 'SF Pro Display'"
+      >
+        Agregar mantenimiento
+      </h2>
+
+      <!-- Campo -->
+      <label
+        class="block text-gray-700 mb-1 font-medium"
+        style="font-family: 'SF Pro Display'"
+      >
+        Tipo de mantenimiento
+      </label>
+      <input
+        id="tipoMantenimientoInput"
+        type="text"
+        placeholder="Ej: Cambio de aceite, limpieza general…"
+        class="w-full mt-1 px-4 py-2.5 rounded-xl border border-[#d1d1d6] bg-white focus:border-black focus:ring-0 outline-none transition-all"
+        style="font-family: 'SF Pro Display'"
+      />
+
+      <!-- Botones -->
+      <div class="flex justify-end gap-3 mt-6">
+        <button
+          onclick="cerrarModalMantenimiento()"
+          class="px-5 py-2 rounded-xl bg-gray-200 text-gray-700 hover:bg-gray-300 transition-all"
+          style="font-family: 'SF Pro Display'"
+        >
+          Cancelar
+        </button>
+
+        <button
+          onclick="guardarMantenimiento()"
+          class="px-5 py-2 rounded-xl bg-black text-white hover:bg-gray-900 transition-all"
+          style="font-family: 'SF Pro Display'"
+        >
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</html>
